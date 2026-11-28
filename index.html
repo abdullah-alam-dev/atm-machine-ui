@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G-Bank ATM Simulator · TypeScript</title>
+  <meta name="description" content="A realistic, accessible ATM simulator built with vanilla TypeScript, HTML and CSS. Insert the card, enter the PIN and withdraw, deposit or transfer money.">
+  <meta name="theme-color" content="#0b1220">
+  <meta property="og:title" content="G-Bank ATM Simulator">
+  <meta property="og:description" content="Insert the card, enter PIN 1234 and try a realistic ATM built with vanilla TypeScript.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310b981'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23052e1f'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="dist/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#atm-screen">Skip to ATM screen</a>
+
+  <main class="scene">
+    <section class="atm" aria-label="G-Bank ATM">
+      <!-- Topper / brand sign -->
+      <header class="atm-topper">
+        <div class="brand" aria-hidden="true">
+          <span class="brand-mark">G</span>
+          <span class="brand-name">G-Bank</span>
+        </div>
+        <span class="topper-tag">24/7 ATM</span>
+        <span class="status-led" role="img" aria-label="Machine online"></span>
+      </header>
+
+      <!-- Screen with side soft-keys -->
+      <div class="screen-assembly">
+        <div class="softkeys softkeys-left" aria-hidden="true">
+          <button type="button" class="softkey" data-slot="L1" tabindex="-1"></button>
+          <button type="button" class="softkey" data-slot="L2" tabindex="-1"></button>
+          <button type="button" class="softkey" data-slot="L3" tabindex="-1"></button>
+          <button type="button" class="softkey" data-slot="L4" tabindex="-1"></button>
+        </div>
+
+        <div class="bezel">
+          <div class="screen" id="atm-screen" tabindex="-1" role="region" aria-label="ATM screen" aria-roledescription="ATM display">
+            <div class="screen-header">
+              <div class="screen-heading">
+                <h2 id="screen-title" class="screen-title">Welcome</h2>
+                <p id="screen-subtitle" class="screen-subtitle"></p>
+              </div>
+              <time id="screen-clock" class="screen-clock"></time>
+            </div>
+            <div id="screen-body" class="screen-body"></div>
+            <div id="screen-options" class="screen-options"></div>
+            <noscript><p class="noscript">This ATM needs JavaScript enabled.</p></noscript>
+          </div>
+        </div>
+
+        <div class="softkeys softkeys-right" aria-hidden="true">
+          <button type="button" class="softkey" data-slot="R1" tabindex="-1"></button>
+          <button type="button" class="softkey" data-slot="R2" tabindex="-1"></button>
+          <button type="button" class="softkey" data-slot="R3" tabindex="-1"></button>
+          <button type="button" class="softkey" data-slot="R4" tabindex="-1"></button>
+        </div>
+      </div>
+
+      <!-- Console: keypad + card reader -->
+      <div class="console">
+        <div class="keypad" role="group" aria-label="PIN pad">
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key key-fn key-cancel" data-key="cancel">Cancel</button>
+          <button type="button" class="key" data-key="4">4</button>
+          <button type="button" class="key key-tactile" data-key="5">5</button>
+          <button type="button" class="key" data-key="6">6</button>
+          <button type="button" class="key key-fn key-clear" data-key="clear">Clear</button>
+          <button type="button" class="key" data-key="7">7</button>
+          <button type="button" class="key" data-key="8">8</button>
+          <button type="button" class="key" data-key="9">9</button>
+          <button type="button" class="key key-fn key-enter" data-key="enter">Enter</button>
+          <span class="key key-blank" aria-hidden="true"></span>
+          <button type="button" class="key" data-key="0">0</button>
+          <span class="key key-blank" aria-hidden="true"></span>
+          <span class="key key-blank" aria-hidden="true"></span>
+        </div>
+
+        <div class="device card-reader" data-state="idle">
+          <span class="device-label" aria-hidden="true">Card</span>
+          <div class="slot card-slot"><span class="slot-light"></span></div>
+          <div class="device-track card-track">
+            <button type="button" id="bank-card" class="bank-card" data-state="idle" aria-label="Insert your G-Bank card">
+              <span class="card-brand" aria-hidden="true">G-Bank</span>
+              <span class="card-chip" aria-hidden="true"></span>
+              <span class="card-number" aria-hidden="true">&bull;&bull;&bull;&bull; 4821</span>
+              <span class="card-holder" aria-hidden="true">ABDULLAH ALAM</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tray: cash dispenser + receipt printer -->
+      <div class="tray">
+        <div class="device dispenser">
+          <span class="device-label" aria-hidden="true">Cash</span>
+          <div class="slot cash-slot"><span class="slot-light"></span></div>
+          <div class="device-track cash-track">
+            <button type="button" id="cash-stack" class="cash-stack" data-state="empty" aria-label="Take your cash" disabled></button>
+          </div>
+        </div>
+
+        <div class="device receipt-printer">
+          <span class="device-label" aria-hidden="true">Receipt</span>
+          <div class="slot receipt-slot"></div>
+          <div class="device-track receipt-track">
+            <button type="button" id="receipt-paper" class="receipt-paper" data-state="empty" aria-label="View your receipt" disabled>
+              <span class="receipt-head" aria-hidden="true">G-BANK</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="info-panel" aria-labelledby="app-title">
+      <p class="eyebrow">Interactive demo · Vanilla TypeScript</p>
+      <h1 id="app-title">G-Bank ATM Simulator</h1>
+      <p class="lede">
+        A realistic ATM you can actually use: insert the card, type your PIN on the keypad,
+        then withdraw, deposit, transfer or print a mini statement.
+      </p>
+
+      <div class="pin-hint">
+        <span>Demo PIN</span>
+        <kbd class="pin-kbd">1</kbd><kbd class="pin-kbd">2</kbd><kbd class="pin-kbd">3</kbd><kbd class="pin-kbd">4</kbd>
+      </div>
+
+      <h2 class="panel-heading">Keyboard</h2>
+      <ul class="shortcuts">
+        <li><span><kbd>0</kbd>–<kbd>9</kbd></span> Type digits</li>
+        <li><span><kbd>Enter</kbd></span> Confirm</li>
+        <li><span><kbd>Backspace</kbd></span> Delete digit</li>
+        <li><span><kbd>Esc</kbd></span> Cancel / back</li>
+      </ul>
+
+      <h2 class="panel-heading">House rules</h2>
+      <ul class="rules" id="rules-list"></ul>
+
+      <div class="panel-actions">
+        <button type="button" id="sound-toggle" class="pill-btn" aria-pressed="true">
+          <span class="pill-icon" aria-hidden="true"></span><span class="pill-text">Sound on</span>
+        </button>
+        <button type="button" id="reset-demo" class="pill-btn pill-danger">Reset demo data</button>
+      </div>
+
+      <p class="panel-footer">
+        Built by <a href="https://github.com/abdullah-alam-dev">Abdullah Alam</a> for
+        Saylani Mass IT Training ·
+        <a href="https://github.com/abdullah-alam-dev/atm-machine-ui">Source on GitHub</a>
+      </p>
+    </aside>
+  </main>
+
+  <!-- Receipt viewer -->
+  <dialog id="receipt-dialog" class="receipt-dialog" aria-labelledby="receipt-dialog-title">
+    <div class="receipt-sheet">
+      <h2 id="receipt-dialog-title" class="sr-only">Receipt</h2>
+      <pre id="receipt-text" class="receipt-text"></pre>
+    </div>
+    <div class="receipt-actions">
+      <button type="button" id="receipt-download" class="pill-btn pill-primary">Download .txt</button>
+      <button type="button" id="receipt-close" class="pill-btn">Close</button>
+    </div>
+  </dialog>
+
+  <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="sr-alert" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+</body>
+</html>

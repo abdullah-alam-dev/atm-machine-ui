@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output (built by CI for GitHub Pages)
+dist/
+_site/
+
+# Logs
+npm-debug.log*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,23 @@
+{
+  "name": "atm-machine-ui",
+  "version": "2.0.0",
+  "private": true,
+  "description": "G-Bank ATM simulator: a realistic, accessible ATM built with vanilla TypeScript, HTML and CSS.",
+  "type": "module",
+  "author": "Abdullah Alam (https://github.com/abdullah-alam-dev)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abdullah-alam-dev/atm-machine-ui.git"
+  },
+  "homepage": "https://abdullah-alam-dev.github.io/atm-machine-ui/",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
