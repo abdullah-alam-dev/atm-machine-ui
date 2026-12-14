@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 60" width="1200" height="60" role="img"><style></style><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#10b981" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient></defs>
+    <rect x="60" y="28" width="1080" height="3" rx="1.5" fill="url(#g)"/>
+    <circle r="5" fill="#f59e0b"><animateMotion dur="6s" repeatCount="indefinite" path="M60,29.5 L1140,29.5"/></circle>
+    <circle r="3" fill="#10b981"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite" path="M1140,29.5 L60,29.5"/></circle>
+    <g transform="translate(600,30)"><circle r="17" fill="#0b1020" stroke="#f59e0b" stroke-width="1.5"/>
+    <text y="6" text-anchor="middle" font-size="16" fill="#f59e0b">🏧</text>
+    <animateTransform attributeName="transform" type="rotate" values="-8 600 30;8 600 30;-8 600 30" dur="4s" repeatCount="indefinite" additive="sum"/></g></svg>

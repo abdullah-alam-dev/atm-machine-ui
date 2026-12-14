@@ -1,5 +1,8 @@
 <div align="center">
 
+<img src="docs/readme/hero.svg" width="100%" alt="Animated G-Bank ATM: card sliding in, keypad lighting up and cash dispensing — demo PIN 1234"/>
+
+
 # 🏧 G-Bank ATM Simulator
 ### *Insert the card. Feel the machine.*
 
@@ -13,6 +16,8 @@
 | 🔢 8 side soft-keys | 🔐 3 PIN attempts, then card retained | 💵 Rs 500 / 1,000 / 5,000 notes | 🧾 Downloadable receipt | 📱 Responsive to 360px |
 |:---:|:---:|:---:|:---:|:---:|
 | aligned with on-screen options | weak PINs rejected on change | animated dispenser, tap to collect | thermal-style, feeds out line by line | soft-keys yield to touch |
+
+<img src="docs/readme/cash-receipt.svg" width="100%" alt="Animated cash dispensing and thermal receipt printing"/>
 
 ## [▶ Use the machine — demo PIN `1234`](https://abdullah-alam-dev.github.io/atm-machine-ui/)
 
@@ -141,6 +146,8 @@ Open the printed URL, PIN `1234`. `npm run watch` recompiles while you edit; `np
 **Deployment:** [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push to `main` — `npm ci` → build → copy `index.html`, `style.css`, `dist/` into `_site` → `actions/deploy-pages`. Relative asset paths, so it works under `/atm-machine-ui/`. Enable via **Settings → Pages → Source: GitHub Actions**.
 
 ---
+
+<img src="docs/readme/divider.svg" width="100%" alt=""/>
 
 ## ⚖️ Honest scope
 

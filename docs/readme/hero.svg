@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"><style>
+@keyframes card{0%,18%{transform:translateX(0)}42%,72%{transform:translateX(215px)}92%,100%{transform:translateX(0)}}
+@keyframes key{0%,100%{fill:#1e293b}50%{fill:#10b981}}
+@keyframes cash{0%,55%{transform:translateY(-46px);opacity:0}72%,90%{transform:translateY(0);opacity:1}100%{transform:translateY(6px);opacity:0}}
+@keyframes receipt{0%,60%{transform:translateY(-70px)}85%,100%{transform:translateY(0)}}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:.95}}
+.card{animation:card 7s ease-in-out infinite}.cash{animation:cash 7s ease-in-out infinite}
+.receipt{animation:receipt 7s ease-in-out infinite}.glow{animation:glow 2.6s ease-in-out infinite}
+</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#02120c"/><stop offset=".6" stop-color="#052e22"/><stop offset="1" stop-color="#0a1f33"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs>
+<rect width="1200" height="400" rx="24" fill="url(#bg)"/>
+<rect x="330" y="36" width="540" height="328" rx="28" fill="#0f2b23" stroke="#10b981" stroke-width="3"/>
+<rect x="366" y="66" width="300" height="150" rx="14" fill="#022c22" stroke="#34d399" stroke-width="2"/>
+<text x="516" y="122" text-anchor="middle" font-size="23" font-weight="700" fill="#6ee7b7" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">G-BANK</text>
+<text x="516" y="154" text-anchor="middle" font-size="17" fill="#a7f3d0" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">Welcome — insert your card</text>
+<rect class="glow" x="420" y="176" width="192" height="10" rx="5" fill="#10b981"/>
+<g class="card"><rect x="96" y="150" width="190" height="118" rx="16" fill="url(#gold)"/>
+<rect x="118" y="176" width="44" height="34" rx="6" fill="#92400e"/>
+<text x="118" y="244" font-size="17" font-weight="700" fill="#78350f" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">G-BANK ···· 1234</text></g>
+<rect x="330" y="188" width="16" height="64" rx="8" fill="#34d399"/>
+<rect x="700" y="168" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 0.0s infinite"/><rect x="762" y="168" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 0.45s infinite"/><rect x="824" y="168" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 0.9s infinite"/><rect x="700" y="214" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 1.35s infinite"/><rect x="762" y="214" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 1.8s infinite"/><rect x="824" y="214" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 2.25s infinite"/><rect x="700" y="260" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 2.7s infinite"/><rect x="762" y="260" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 3.15s infinite"/><rect x="824" y="260" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 3.6s infinite"/><rect x="700" y="306" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 4.05s infinite"/><rect x="762" y="306" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 4.5s infinite"/><rect x="824" y="306" width="48" height="34" rx="8" fill="#1e293b" style="animation:key 5.4s ease-in-out 4.95s infinite"/>
+<g class="cash"><rect x="400" y="268" width="232" height="58" rx="8" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+<text x="516" y="306" text-anchor="middle" font-size="22" font-weight="800" fill="#d1fae5" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">Rs 5,000 💵</text></g>
+<text x="600" y="392" text-anchor="middle" font-size="1" fill="none">.</text>
+<text x="150" y="90" font-size="40" font-weight="800" fill="#fff" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">G-Bank ATM</text>
+<text x="150" y="126" font-size="20" font-style="italic" fill="#6ee7b7" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">Insert the card.</text>
+<text x="150" y="154" font-size="20" font-style="italic" fill="#6ee7b7" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">Feel the machine.</text>
+<text x="918" y="110" font-size="19" fill="#a7f3d0" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">Demo PIN</text>
+<text x="918" y="152" font-size="42" font-weight="800" fill="#fbbf24" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">1234</text>
+<text x="918" y="330" font-size="16" fill="#94a3b8" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">8 soft-keys · 3 attempts</text>
+<text x="918" y="356" font-size="16" fill="#94a3b8" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">zero runtime dependencies</text></svg>
